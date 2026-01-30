@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Payment Status • LaClasse</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: #f5f6fa;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      place-items: center;
+      height: 100vh;
+    }
+    .card {
+      background: #ffffff;
+      padding: 28px;
+      border-radius: 16px;
+      width: min(420px, 92%);
+      box-shadow: 0 12px 30px rgba(0,0,0,.08);
+      text-align: center;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: 22px;
+    }
+    p {
+      margin: 6px 0;
+      color: #555;
+    }
+    .ok { color: #1e7f4f; }
+    .fail { color: #b42318; }
+    .ref {
+      margin-top: 12px;
+      font-size: 13px;
+      color: #777;
+      word-break: break-all;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1 id="title">Processing…</h1>
+    <p id="msg">Please wait.</p>
+    <div class="ref" id="ref"></div>
+  </div>
+
+  <script>
+    const q = new URLSearchParams(window.location.search);
+
+    // Common Fawry redirect params (can vary by setup)
+    const status =
+      q.get("orderStatus") ||
+      q.get("status") ||
+      q.get("paymentStatus");
+
+    const ref =
+      q.get("merchantRefNumber") ||
+      q.get("merchantRefNum") ||
+      q.get("referenceNumber");
+
+    const title = document.getElementById("title");
+    const msg = document.getElementById("msg");
+    const refEl = document.getElementById("ref");
+
+    if (ref) refEl.textContent = `Reference: ${ref}`;
+
+    if (status && status.toLowerCase().includes("paid")) {
+      title.textContent = "Payment Successful";
+      title.className = "ok";
+      msg.textContent = "Thank you. You may safely close this page.";
+    } else if (status && status.toLowerCase().includes("fail")) {
+      title.textContent = "Payment Failed";
+      title.className = "fail";
+      msg.textContent = "The payment was not completed.";
+    } else {
+      title.textContent = "Payment Received";
+      msg.textContent = "If payment was successful, it will be confirmed shortly.";
+    }
+  </script>
+</body>
+</html>
